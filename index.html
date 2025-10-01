@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quadratic Sequences</title>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --green: #27ae60;
+      --red: #c0392b;
+      --light: #f4f6f7;
+      --dark: #2c3e50;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 950px;
+      background: white;
+      padding: 25px 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      position: relative;
+    }
+
+    h1 {
+      text-align: center;
+      color: var(--red);
+      margin-bottom: 20px;
+    }
+    h2 {
+      color: var(--green);
+      margin-top: 0;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: var(--light);
+      border-radius: 5px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .progress {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--green), var(--red));
+      transition: width 0.4s ease;
+    }
+
+    .slide {
+      display: none;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .slide.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 25px;
+    }
+
+    button {
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      background: var(--green);
+      color: white;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: var(--red);
+    }
+
+    .example {
+      background: #ecf0f1;
+      padding: 12px 15px;
+      border-left: 5px solid var(--green);
+      margin: 15px 0;
+      border-radius: 8px;
+    }
+
+    .quiz input {
+      padding: 10px;
+      border: 2px solid var(--green);
+      border-radius: 6px;
+      width: 100%;
+      max-width: 300px;
+      margin: 10px 0;
+      font-size: 15px;
+    }
+
+    .feedback {
+      font-weight: bold;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Quadratic Sequences</h1>
+
+    <!-- Progress -->
+    <div class="progress-bar"><div class="progress" id="progress"></div></div>
+
+    <!-- Slide 1 -->
+    <div class="slide active" id="slide1">
+      <h2>What are Quadratic Sequences?</h2>
+      <p>A <b>quadratic sequence</b> is a sequence where the <b>second difference</b> between terms is constant.</p>
+      <p>Example: \(2, 5, 10, 17, 26, \dots\)</p>
+      <div class="example">
+        First differences: \(3, 5, 7, 9, \dots\)<br>
+        Second differences: \(2, 2, 2, \dots\) → constant → quadratic.
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide" id="slide2">
+      <h2>How to Detect Quadratic Sequences?</h2>
+      <ol>
+        <li>Find the <b>first differences</b> (subtract consecutive terms).</li>
+        <li>Find the <b>second differences</b>.</li>
+        <li>If the second differences are constant → it's quadratic.</li>
+      </ol>
+      <div class="example">
+        Sequence: \(1, 4, 9, 16, 25\)<br>
+        1st differences: \(3, 5, 7, 9\)<br>
+        2nd differences: \(2, 2, 2\) → quadratic.
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide" id="slide3">
+      <h2>The nth Term Formula</h2>
+      <p>The nth term of a quadratic sequence has the form:</p>
+      <p class="example">\(T_n = an^2 + bn + c\)</p>
+      <ul>
+        <li>\(a = \frac{\text{second difference}}{2}\)</li>
+        <li>Substitute terms to solve for \(b\) and \(c\)</li>
+      </ul>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="slide" id="slide4">
+      <h2>Worked Example</h2>
+      <div class="example">
+        Sequence: \(2, 5, 10, 17, 26\)<br><br>
+        - 2nd difference = 2 → \(a = 1\).<br>
+        - Formula so far: \(T_n = n^2 + bn + c\).<br>
+        - Sub \(n=1\): \(1 + b + c = 2 \implies b+c=1\).<br>
+        - Sub \(n=2\): \(4 + 2b + c = 5 \implies 2b+c=1\).<br>
+        - Solve: \(b=0, c=1\).<br><br>
+        Final formula: \(T_n = n^2 + 1\).
+      </div>
+    </div>
+
+    <!-- Slide 5 (Quiz) -->
+    <div class="slide" id="slide5">
+      <h2>Practice Quiz</h2>
+      <p id="question"></p>
+      <div class="quiz">
+        <input type="text" id="answer" placeholder="e.g. n^2+2n+1">
+        <button onclick="checkAnswer()">Submit</button>
+        <p id="feedback" class="feedback"></p>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav">
+      <button onclick="prevSlide()">Previous</button>
+      <button onclick="nextSlide()">Next</button>
+    </div>
+  </div>
+
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 5;
+
+    function showSlide(n) {
+      const slides = document.querySelectorAll(".slide");
+      slides.forEach((slide, i) => {
+        slide.classList.remove("active");
+        if (i === n - 1) slide.classList.add("active");
+      });
+      document.getElementById("progress").style.width = `${(n-1)/(totalSlides-1)*100}%`;
+      if (n === 5) newQuestion();
+      MathJax.typeset();
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        currentSlide++;
+        showSlide(currentSlide);
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        currentSlide--;
+        showSlide(currentSlide);
+      }
+    }
+
+    // Quiz system
+    const questions = [
+      { seq: [1, 4, 9, 16], nth: "n^2" },
+      { seq: [2, 5, 10, 17], nth: "n^2+1" },
+      { seq: [3, 8, 15, 24], nth: "n^2+2" },
+      { seq: [2, 8, 18, 32], nth: "2n^2" }
+    ];
+    let lastIndex = -1;
+    let currentQ;
+
+    function newQuestion() {
+      let index;
+      do {
+        index = Math.floor(Math.random() * questions.length);
+      } while (index === lastIndex);
+      lastIndex = index;
+      currentQ = questions[index];
+      document.getElementById("question").innerText =
+        `Find the nth term of: ${currentQ.seq.join(", ")} ...`;
+      document.getElementById("answer").value = "";
+      document.getElementById("feedback").innerText = "";
+    }
+
+    function checkAnswer() {
+      const ans = document.getElementById("answer").value.replace(/\s+/g,'');
+      if (ans === currentQ.nth) {
+        document.getElementById("feedback").innerText = "✅ Correct!";
+        document.getElementById("feedback").style.color = "green";
+      } else {
+        document.getElementById("feedback").innerText = "❌ Try again!";
+        document.getElementById("feedback").style.color = "red";
+      }
+    }
+  </script>
+</body>
+</html>
